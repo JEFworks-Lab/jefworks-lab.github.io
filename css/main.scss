@@ -242,3 +242,70 @@ pre code{
         }
     }
 }
+
+.team-page {
+    overflow-wrap: break-word;
+    .team-card {
+        padding: 15px;
+    }
+    .team-photo {
+        margin: 0 auto;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+    }
+    .team-links {
+        margin-top: 10px;
+    }
+    .cv-link {
+        min-width: 0;
+        vertical-align: top;
+    }
+    .alumni-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-top: 20px;
+        .team-card {
+            padding: 0;
+        }
+    }
+}
+@media (max-width: $screen-sm-max) {
+    .team-page .alumni-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+@media (max-width: $screen-xs-max) {
+    .team-page {
+        .page-pad {
+            padding: 20px 15px;
+        }
+        .team-card .team-photo {
+            max-width: 200px;
+        }
+        .h1 {
+            font-size: 24px;
+        }
+        .h2 {
+            font-size: 22px;
+        }
+        .alumni-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            .team-card .team-photo {
+                max-width: 120px;
+            }
+            .h2 {
+                font-size: 17px;
+                margin-top: 10px;
+            }
+            .h4 {
+                font-size: 14px;
+            }
+            p {
+                font-size: 13px;
+            }
+        }
+    }
+}

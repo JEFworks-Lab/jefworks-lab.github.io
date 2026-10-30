@@ -1,53 +1,45 @@
 {% if page.alumni == null %}
-<div class="row" style="padding: 15px">
-{% endif %}
-    {% if page.alumni == null %}
-    <div class="col-sm-6 col-md-4" align="center"> 
-    {% elsif page.alumni != null %}
-    <div class="col-sm-3 col-md-3" align="center"> 
-    {% endif %}
-        <img src="{{ page.profile }}" class="img-responsive img-circle" alt="{{ page.name }}">
-    {% if page.alumni == null %}
+<article class="row team-card">
+    <div class="col-sm-6 col-md-4 text-center">
+        <img src="{{ page.profile }}" class="img-responsive img-circle team-photo" alt="" loading="lazy">
     </div>
     <div class="col-sm-6 col-md-8">
-    {% endif %}	
-	<h2 class="header-light regular-pad"> {{ page.name }}</h2>
-	<h4> {{ page.title }} </h4>
-	{% if page.alumni == null %}
-	{{ page.description }}	
-	<br><br>
-	{% endif %}
-	
-	{% if page.alumni != null %}
-	Lab Member: {{ page.alumni }}	
-	{% if page.current != null %}
-	<br>
-	Current: {{ page.current }}
-	{% endif %}
-	<br><br>
-	{% endif %}
-	
-	{% if page.alumni == null %}
+	<h3 class="h2 header-light regular-pad">{{ page.name }}</h3>
+	<p class="h4">{{ page.title }}</p>
+	<p>{{ page.description }}</p>
+
+	<div class="social-links team-links">
 	{% if page.home != null %}
-	<a href=" {{ page.home }} " target="_blank"><li class="fa fa-fw fa-2x fa-home"></li></a>
+	<a href="{{ page.home | strip }}" target="_blank" rel="noopener" aria-label="{{ page.name }}'s website (opens in a new tab)"><i class="fa fa-fw fa-2x fa-home" aria-hidden="true"></i></a>
 	{% endif %}
 	{% if page.twitter != null %}
-	<a href=" {{ page.twitter }} " target="_blank"><li class="fa fa-fw fa-2x fa-twitter"></li></a>
+	<a href="{{ page.twitter | strip }}" target="_blank" rel="noopener" aria-label="{{ page.name }} on Twitter (opens in a new tab)"><i class="fa fa-fw fa-2x fa-twitter" aria-hidden="true"></i></a>
 	{% endif %}
 	{% if page.github != null %}
-	<a href=" {{ page.github }} " target="_blank"><li class="fa fa-fw fa-2x fa-github"></li></a>
-	{% endif %} 
+	<a href="{{ page.github | strip }}" target="_blank" rel="noopener" aria-label="{{ page.name }} on GitHub (opens in a new tab)"><i class="fa fa-fw fa-2x fa-github" aria-hidden="true"></i></a>
+	{% endif %}
 	{% if page.linkedin != null %}
-	<a href=" {{ page.linkedin }} " target="_blank"><li class="fa fa-fw fa-2x fa-linkedin"></li></a>
-	{% endif %} 
+	<a href="{{ page.linkedin | strip }}" target="_blank" rel="noopener" aria-label="{{ page.name }} on LinkedIn (opens in a new tab)"><i class="fa fa-fw fa-2x fa-linkedin" aria-hidden="true"></i></a>
+	{% endif %}
 	{% if page.instagram != null %}
-	<a href=" {{ page.instagram }} " target="_blank"><li class="fa fa-fw fa-2x fa-instagram"></li></a>
+	<a href="{{ page.instagram | strip }}" target="_blank" rel="noopener" aria-label="{{ page.name }} on Instagram (opens in a new tab)"><i class="fa fa-fw fa-2x fa-instagram" aria-hidden="true"></i></a>
 	{% endif %}
 	{% if page.mail != null %}
-	<a href="mailto:{{ page.mail }}"><li class="fa fa-fw fa-2x fa-envelope"></li></a>
+	<a href="mailto:{{ page.mail | strip }}" aria-label="Email {{ page.name }}"><i class="fa fa-fw fa-2x fa-envelope" aria-hidden="true"></i></a>
 	{% endif %}
-	{% endif %}
+	</div>
     </div>
-{% if page.alumni == null %}
-</div>
-{% endif %} 
+</article>
+{% else %}
+<article class="team-card team-card-alumni text-center">
+    <img src="{{ page.profile }}" class="img-responsive img-circle team-photo" alt="" loading="lazy">
+    <h3 class="h2 header-light regular-pad">{{ page.name }}</h3>
+    <p class="h4">{{ page.title }}</p>
+    <p>Lab Member: {{ page.alumni }}
+    {% if page.current != null %}
+    <br>
+    Current: {{ page.current }}
+    {% endif %}
+    </p>
+</article>
+{% endif %}
