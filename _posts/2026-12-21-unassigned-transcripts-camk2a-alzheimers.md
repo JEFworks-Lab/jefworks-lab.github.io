@@ -14,6 +14,10 @@ Every year, I give my students (and myself) a mini lab sabbatical in order to ha
 
 The promise of AI agents is palpable: I was able to do the following analyses in a matter of hours rather than weeks. My agents were technically capable, tireless, and always willing to follow through. They conducted literature searches, wrote code, made (way too many) figures, and drafted this blog post (which had to be trimmed substantially to avoid describing all the boring dead-end explorations). But in the end, I still hit an insurmountable roadblock: lack of data. 
 
+Here is a spatial transcriptomics analysis we did on "junk" transcripts detected outside segmented cells to find disruptions in subcellular transport of CAMK2A mRNA to dendrites *may* impact excitatory neurons in Alzheimer's disease. 
+
+---
+
 ## Introduction
 
 Imaging-based spatial transcriptomics technologies like MERFISH give us the location of individual RNA molecules in a tissue. That is molecular resolution! And yet, most analysis methods begin by throwing much of that resolution away: molecules are aggregated into segmented cells to build a cell-by-gene count matrix, and that matrix becomes the basis for nearly every downstream analysis, from clustering to differential expression.
