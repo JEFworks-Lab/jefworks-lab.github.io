@@ -1,7 +1,7 @@
 ---
 layout: post
 comments: true
-title: "What can \'junk	\' transcripts outside segmented cells in spatial transcriptomics data tell us about neurons in Alzheimer's disease?"
+title: "What can junk transcripts outside segmented cells in spatial transcriptomics data can tell us about neurons in Alzheimer's disease?"
 author: Prof. Jean Fan and various AI agents
 tags: [spatial transcriptomics, AI]
 ---
@@ -30,7 +30,7 @@ Cell segmentation, however, mostly captures the soma. So a lot of the RNA sittin
 
 First, we needed to establish that the RNA outside segmented cells is not just noise. We (Claude and I) downloaded a [publicly available Vizgen MERFISH dataset of a healthy human brain](https://info.vizgen.com/access-to-merfish-2.0-data-release?submissionGuid=847bec52-a8ce-4c1c-ae3f-6c9015194010) and, for each of the 815 genes on the panel, computed the fraction of its transcripts that were not assigned to any segmented cell.
 
-![Fraction of transcripts outside segmented cells](/assets/blog/unassigned-transcripts-camk2a-alzheimers/fig1_fraction_outside_sorted_barplot.png)
+<img src="/assets/blog/unassigned-transcripts-camk2a-alzheimers/fig1_fraction_outside_sorted_barplot.png" width="100%">
 
 The panel also includes 85 "blank" probes, which do not target any real transcript and therefore provide a convenient noise reference. Blank probes have a median of 34% of their detections outside segmented cells, which roughly reflects how much of the imaged tissue lies outside segmented somata by area. Real genes, by contrast, span from about 10% to 75% outside, with about two thirds of genes above the blank-probe baseline. Some genes are clearly kept inside cells; others are clearly enriched outside.
 
@@ -46,13 +46,13 @@ The assignment algorithm is intentionally simple/greedy. For every transcript, w
 
 To identify cell types, we restricted both datasets to the 815 genes they share, integrated them with Harmony to correct for dataset-specific technical differences, and clustered all ~265,000 cells (147,394 healthy and 117,656 AD) together. This gives us a single set of cell-type labels that means the same thing in both brains, which matters because differences in cell-type annotation could otherwise masquerade as differences in RNA localization.
 
-![Harmony integration and cell-type annotation](/assets/blog/unassigned-transcripts-camk2a-alzheimers/fig2_harmony_integration_summary.png)
+<img src="/assets/blog/unassigned-transcripts-camk2a-alzheimers/fig2_harmony_integration_summary.png" width="100%">
 
 Before Harmony, the two datasets separate in the UMAP; afterwards, they overlap within each cell type. Marker genes look consistent across datasets for each cell type, and the cell types form sensible spatial patterns in both tissues, such as white matter rich in oligodendrocytes.
 
 Because this is imaging data, we can also simply *look* at these cells and transcripts. Here, we are overlaying the cell segmentations colored by cell type with dendritically (circles) and axonally (triangles) localized transcripts, with all other transcripts in grey.
 
-![AD brain with dendritic and axonal transcripts](/assets/blog/unassigned-transcripts-camk2a-alzheimers/fig3_AD_outlines_with_neurite_transcripts.png)
+<img src="/assets/blog/unassigned-transcripts-camk2a-alzheimers/fig3_AD_outlines_with_neurite_transcripts.png" width="100%">
 
 And indeed, if you zoom in, transcripts outside of segmented cells are not randomly scattered. Their densities around neurons seem to form the shapes of proximal dendrites and axons extending away from the somata.
 
@@ -60,7 +60,7 @@ And indeed, if you zoom in, transcripts outside of segmented cells are not rando
 
 Now we can ask: for a given gene, around a given cell type, how does transcript density change with distance from the soma, and does that relationship differ between healthy and AD? To make the comparison fair across genes with very different expression levels, we plot density relative to the density inside the soma.
 
-![Distance profiles for selected genes](/assets/blog/unassigned-transcripts-camk2a-alzheimers/fig4_selected_gene_profiles_by_celltype.png)
+<img src="/assets/blog/unassigned-transcripts-camk2a-alzheimers/fig4_selected_gene_profiles_by_celltype.png" width="100%">
 
 *CAMK2A* in excitatory neurons shows an interesting pattern. In the healthy brain, its density falls off gradually as we move away from the soma, from about 0.67 of the inside density just outside the boundary to 0.44 by 14 µm. That is what we would expect if *CAMK2A* mRNA is being carried out into proximal dendrites. In the AD brain, the density drops more sharply at the soma edge (to about 0.5) and then stays flat. The soma-proximal gradient is essentially gone (log2 ratio of density at 0–3 µm vs. 10–15 µm: 0.48 in healthy vs. 0.06 in AD).
 
@@ -74,9 +74,9 @@ The same trend is also not seen around astrocytes, where *AQP4*, *APOE*, *IL17D*
 
 We can also visually inspect these genes to appreciate the differences in their spatial distribution.
 
-![CAMK2A in tissue](/assets/blog/unassigned-transcripts-camk2a-alzheimers/fig5_CAMK2A_tissue.png)
+<img src="/assets/blog/unassigned-transcripts-camk2a-alzheimers/fig5_CAMK2A_tissue.png" width="100%">
 
-![SLC17A7 in tissue](/assets/blog/unassigned-transcripts-camk2a-alzheimers/fig5_SLC17A7_tissue.png)
+<img src="/assets/blog/unassigned-transcripts-camk2a-alzheimers/fig5_SLC17A7_tissue.png" width="100%">
 
 
 ## What is known about *CAMK2A* in AD?
