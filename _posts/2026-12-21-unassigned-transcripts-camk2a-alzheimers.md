@@ -32,7 +32,7 @@ Cell segmentation, however, mostly captures the soma. So a lot of the RNA sittin
 
 ## Are there patterns in the RNA outside segmented cells?
 
-First, we needed to establish that the RNA outside segmented cells is not just noise. We (Claude and I) downloaded a [publicly available Vizgen MERFISH dataset of a healthy human brain](https://info.vizgen.com/access-to-merfish-2.0-data-release?submissionGuid=847bec52-a8ce-4c1c-ae3f-6c9015194010) and, for each of the 815 genes on the panel, computed the fraction of its transcripts that were not assigned to any segmented cell.
+First, we needed to establish that the RNA outside segmented cells is not just noise. I downloaded a [publicly available Vizgen MERFISH dataset of a healthy human brain](https://info.vizgen.com/access-to-merfish-2.0-data-release?submissionGuid=847bec52-a8ce-4c1c-ae3f-6c9015194010) and, for each of the 815 genes on the panel, computed the fraction of its transcripts that were not assigned to any segmented cell.
 
 <img src="/assets/blog/unassigned-transcripts-camk2a-alzheimers/fig1_fraction_outside_sorted_barplot.png" width="100%">
 
@@ -44,11 +44,11 @@ This motivated the next question: could we use these unassigned transcripts to l
 
 ## Assigning unassigned transcripts and identifying cell types
 
-To look for trends in neurons, we needed to do two things: figure out which cells the unassigned transcripts most likely belong to, and identify cell types like excitatory and inhibitory neurons consistently across the two datasets.
+To look for trends in neurons, we needed to do two things: figure out which cells the unassigned transcripts most likely belong to, and identify cell types like excitatory and inhibitory neurons consistently across the two datasets. 
 
-The assignment algorithm is intentionally simple/greedy. For every transcript, we find the nearest segmented cell boundary in the same z-plane, up to 15 µm away, and record the distance to that boundary (0 if the transcript is inside the cell). We then bin these distances in 1 µm increments. Because each 1 µm band around a soma covers a different amount of tissue, and the band area shrinks with distance (few points in tissue are 10+ µm from every soma), we also estimate the area of each distance band using millions of uniformly random probe points assigned in the same way. Dividing counts by area gives us a transcript density at each distance from the soma, for each gene and each cell type.
+The assignment algorithm is intentionally simple/greedy. I prompted my AI agents to write a script to assign every transcript to the nearest cell. So for every transcript, we find the nearest segmented cell boundary in the same z-plane, up to 15 µm away, and record the distance to that boundary (0 if the transcript is inside the cell). We then bin these distances in 1 µm increments. Because each 1 µm band around a soma covers a different amount of tissue, and the band area shrinks with distance (few points in tissue are 10+ µm from every soma), we also estimate the area of each distance band using millions of uniformly random probe points assigned in the same way. Dividing counts by area gives us a transcript density at each distance from the soma, for each gene and each cell type.
 
-To identify cell types, we restricted both datasets to the 815 genes they share, integrated them with Harmony to correct for dataset-specific technical differences, and clustered all ~265,000 cells (147,394 healthy and 117,656 AD) together. This gives us a single set of cell-type labels that means the same thing in both brains, which matters because differences in cell-type annotation could otherwise masquerade as differences in RNA localization.
+To identify cell types, I prompted my AI agents to write a script to restrict both datasets to the 815 genes they share, integrated them with Harmony to correct for dataset-specific technical differences, and clustered all ~265,000 cells (147,394 healthy and 117,656 AD) together. This gives us a single set of cell-type labels that means the same thing in both brains, which matters because differences in cell-type annotation could otherwise masquerade as differences in RNA localization.
 
 <img src="/assets/blog/unassigned-transcripts-camk2a-alzheimers/fig2_harmony_integration_summary.png" width="100%">
 
